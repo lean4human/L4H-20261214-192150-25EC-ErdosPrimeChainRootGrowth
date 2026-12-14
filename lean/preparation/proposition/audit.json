@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原刊 q₁ 是 Lean 的 q 0。无论首项是否为二，定义都要求首项素性和首个相邻同余。",
+      "clause": "strictly-increasing-prime-sequence",
+      "conclusion": "这段定义确定极限问句的对象。满足全部链条件的各条序列分别承担趋于正无穷的结论。",
+      "definitions": "无穷素数链由 StrictMono、每项的 Nat.Prime 以及对紧邻下标的自然数除法余数共同刻画。",
+      "dependencies": "该片段使用 Mathlib 提供的自然数素性和严格单调定义，以及自然数序列与余数运算。",
+      "hypotheses": "原刊从 q₁<q₂<⋯ 取严格顺序，每项为素数，并要求下一项对当前项取余得到一。",
+      "nonvacuity": "从二开始反复在剩余类一模当前素数中取最小素数即可构造一条链，原刊给出 Linnik 存在性依据。",
+      "quantifiers": "Lean 的隐式全称变量 q 遍历全部自然数值无穷序列，素性与相邻同余条件分别遍及每个索引。",
+      "scope_and_credit": "链定义来自 Paul Erdős 的 Astérisque 61 第 81 页首句，固定 Formal Conjectures 声明具有相同假设。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正指标一对应 Lean 的零，给出首个相邻对。若取首项二，下一项三的余数确实为一。",
+      "clause": "congruence-and-positive-index",
+      "conclusion": "该相邻关系沿每条链的全长施加，随后在同一条链上检验根序列的极限。",
+      "definitions": "模数为当前项，取余的被除数为下一项。每个当前项都是素数，故一处于自然数余数的允许范围。",
+      "dependencies": "这里只用自然数余数和素数下界来解释同余。Linnik 定理用于说明有合格的无穷链。",
+      "hypotheses": "原刊要求下一项对当前项同余于一。素性保证当前项大于一，从而同余于一等价于取余等于一。",
+      "nonvacuity": "任一素数模数下，剩余类一与模数互素。由 Linnik 确保有下一素数，重复选取即可继续。",
+      "quantifiers": "中文的「对每个整数 i≥1」翻译为 Lean 对每个自然数索引的全称条件，包括 Lean 的首个索引零。",
+      "scope_and_credit": "同余条件由 Erdős 在原刊首段首句给出，给定 ε 的上界猜测同样使用该定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把原刊的第 n+1 项写作 Lean 的 q n。对 n≥1，设 rₙ=(q n)^(1/(n+1))，sₙ=(q n)^(1/n)。由 q n≥2 得 rₙ≤sₙ≤rₙ²，故两者趋向正无穷等价。Lean 的实数除法在 n=0 处有定义，该单项不影响 atTop。",
+      "clause": "universal-root-limit-en",
+      "conclusion": "题面显示 k→∞、底数 qₖ、指数 1/k 和结论正无穷。固定 Lean 用最终超过任意实数界表达等价的逐链发散断言。",
+      "definitions": "Filter.Tendsto 以自然数的 atTop 为源滤子，实数的 atTop 为目标滤子，根由实数幂及实数倒数给出。",
+      "dependencies": "目标使用 Mathlib 的实数幂、实数除法与 Filter.Tendsto。固定上游声明作技术对照。",
+      "hypotheses": "英文题面用 infinite prime chain 回指严格递增、全项素性以及全链相邻同余三项条件。",
+      "nonvacuity": "合格的序列可由原刊的 Linnik 论证构造。对给定链和给定实数阈值，起效索引允许依赖两者。",
+      "quantifiers": "对所有合格 q 断言极限。给定 q 后，对任意实数阈值存在自然数 N，使一切 k≥N 的根值达到该阈值。",
+      "scope_and_credit": "这是 Erdős 1979 年原刊第 81 页首段末句，也是 Bloom 索引第 695 题的第一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "将原刊正指标 k=n+1 换为 Lean 的 n 后，两种根在 n≥1 满足 rₙ≤sₙ≤rₙ²。首项的总定义值不影响极限。",
+      "clause": "universal-root-limit-zh",
+      "conclusion": "中文题面的按下标开方趋于正无穷与英文公式和固定 Lean 相等价。问号前的间距只影响排印。",
+      "definitions": "中文的「无穷素数链」与假设段同义。Lean 用自然数序列作输入，把每项转换为实数后取根。",
+      "dependencies": "固定 Lean 的 Mathlib 导入提供所需数学定义。指定 KaTeX 0.19.1 渲染中文主公式、引句与三个假设公式。",
+      "hypotheses": "严格递增、所有项是素数、相邻项在正整数索引上满足同余，三项共同限定此问。",
+      "nonvacuity": "原刊的 Linnik 论证给出无穷链。若存在合格链的根未趋于正无穷，该链即可否证全称命题。",
+      "quantifiers": "「每条」覆盖全部合格无限链。每条链的极限分别给出对任一固定阈值的最终下界。",
+      "scope_and_credit": "末句的作者是 Paul Erdős。索引与 Formal Conjectures 归功于传播和陈述。后续素数链论文为背景文献。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7796a4a58b3635386947e0b4d5f4875b22eba8b574260faf3879e2e1e547ef76",
+  "repository": "lean4human/L4H-20261214-192150-25EC-ErdosPrimeChainRootGrowth",
+  "reviewer_operation": "site-review-J1BnxRcMNKHbRHjU7iqwXgfyiskGbm77fLgFxQPqRMg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 81 页首段首句给出严格递增的素数列及相邻同余，末句的 every such sequence 回指全部这些链，直接断言每条链的开根极限。双语题面保留定义、全称量词和正无穷结论，原引句保留下标 i=∞ 的刊印写法。段中 Linnik 的存在性结果和给定 ε 的猜测上界各自使用存在量词。判断冻结命题为真，或给出一条满足全部条件而极限不趋向正无穷的反例，均能直接回答此问。",
+  "source_digest": "4751e1e4ce9566eca1ca9ae28baf7b893ae1905204dc25afed1a2fb3c5a6f8c4",
+  "target_id": "proposition"
+}
