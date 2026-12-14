@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b879fa67e5b94f808a4d0d9cbdb8a52a59b41781c683b28d0731dac633468428",
-      "source": {
-        "revision": "e69174d727d620da434cd53e153859bde51027f6",
-        "path": "README.md",
-        "sha256": "4751e1e4ce9566eca1ca9ae28baf7b893ae1905204dc25afed1a2fb3c5a6f8c4",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 81 (PDF p. 10), first paragraph, final sentence beginning “I am fairly certain that for every such sequence”.",
-        "prior_credit": "Paul Erdős posed the conjecture. Thomas F. Bloom’s index and the Formal Conjectures authors record its statement. Erdős gives an existence bound for a chain using Linnik’s theorem in the same paragraph."
-      },
       "reading": {
         "en": {
           "statement": "Does every infinite prime chain satisfy\n$$\n\\lim_{k\\to\\infty}q_k^{1/k}=+\\infty?\n$$\nErdős proposed this in 1979. The Erdős Problems index records the question as open as of 31 August 2025.\n\n> I am fairly certain that for every such sequence $\\lim_{i=\\infty}q_i^{1/i}=\\infty$ but I have never been able to prove this.",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 695 题的无穷素数链各项按下标开方后的极限",
           "value": "这个猜想问每条无穷素数链的增长是否最终超过任意固定的指数速率。形式化目标可以检验沿整条链利用相邻同余关系得到的增长下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "原刊首项对应 q 0，首个相邻同余仍受约束。极限仅取任意充分大的索引，零索引时的总定义值不进入最终阈值条件。",
+        "correspondence": {
+          "conclusion": "对每条合格链，项的第 k 次方根随正整数 k 趋于正无穷。实数目标的 atTop 表示最终超过每个固定实数界。",
+          "correspondence": "把原刊的第 n+1 项写作 Lean 的 q n。对 n≥1，设 rₙ=(q n)^(1/(n+1))，sₙ=(q n)^(1/n)。由 q n≥2 得 rₙ≤sₙ≤rₙ²，故两者趋向正无穷等价。Lean 的实数除法在 n=0 处有定义，该单项不影响 atTop。",
+          "definitions": "无穷链由自然数值序列、严格递增、每项为素数以及相邻项的余数条件刻画。",
+          "hypotheses": "原刊对每个正整数 i 要求 q_{i+1}≡1 模 q_i。Lean 用 q (i+1) % q i = 1，素性保证模数大于 1。",
+          "reviewer": "site-review-J1BnxRcMNKHbRHjU7iqwXgfyiskGbm77fLgFxQPqRMg",
+          "scope": "本次覆盖首段末句。上一句给定 ε 的存在性上界与索引后续使用小 o 的存在性问法各有独立量词和结论。",
+          "source_statement": "核对 Astérisque 61（1979）印刷第 81 页、PDF 第 10 页首段末句，以及该段句首对 such sequence 的定义。"
+        },
+        "dependencies": "Target.lean 只导入 Mathlib。固定 Formal Conjectures 声明用于交叉核对陈述。原刊和登记文献支撑出处与角色，正式 Lean 验收归题仓 CI。",
+        "domains": "索引为正整数并在 Lean 中对应零起自然数。每项是自然数素数，取根时底数和倒数指数均在实数域。",
+        "evidence": {
+          "audit_sha256": "be71241357f858bbe178b902b5fe2b396c66a2c25e9e1dc84f4010db2e561a6f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7796a4a58b3635386947e0b4d5f4875b22eba8b574260faf3879e2e1e547ef76"
+        },
+        "nonvacuity": "原刊首段以 Linnik 定理给出一条无穷链。也可从素数 2 出发，逐次取剩余类 1 模当前素数的最小素数。",
+        "preparer": "site-publication-e69174d727d620da434cd53e153859bde51027f6",
+        "reviewer": "site-review-J1BnxRcMNKHbRHjU7iqwXgfyiskGbm77fLgFxQPqRMg",
+        "source_sha256": "4751e1e4ce9566eca1ca9ae28baf7b893ae1905204dc25afed1a2fb3c5a6f8c4",
+        "target_digest": "b879fa67e5b94f808a4d0d9cbdb8a52a59b41781c683b28d0731dac633468428"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 81 (PDF p. 10), first paragraph, final sentence beginning “I am fairly certain that for every such sequence”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture. Thomas F. Bloom’s index and the Formal Conjectures authors record its statement. Erdős gives an existence bound for a chain using Linnik’s theorem in the same paragraph.",
+        "revision": "e69174d727d620da434cd53e153859bde51027f6",
+        "sha256": "4751e1e4ce9566eca1ca9ae28baf7b893ae1905204dc25afed1a2fb3c5a6f8c4"
+      },
+      "state": "ready",
+      "target_digest": "b879fa67e5b94f808a4d0d9cbdb8a52a59b41781c683b28d0731dac633468428"
     }
   }
 }
